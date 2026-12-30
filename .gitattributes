@@ -1,9 +1,0 @@
-* -text
-*.bat text eol=crlf
-*.sh text eol=lf
-*.npz binary
-*.npy binary
-*.gz binary
-*.png binary
-
-*.ttf binary
