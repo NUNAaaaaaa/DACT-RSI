@@ -1,0 +1,14 @@
+{
+  "source": "https://raw.githubusercontent.com/yining043/VRP-DACT/new_version/",
+  "files": {
+    "datasets/tsp_100_10000.pkl": "faac0de508792b3b6d6d74f9ec111a86f6079bf5c3db9e61a7004c7f6f4a66d0",
+    "pretrained/tsp100-epoch-195.pt": "a4ecdb6858624ebeb12ef91a6e1c899189d3dc06f15a782376847ecdd43ecf0d",
+    "nets/graph_layers.py": "ef78bbdc49ccb85b07eb9951f1f987866fbb46e9a2cbcb3551ce357f62170060",
+    "nets/actor_network.py": "6bb8ae79a6f67f64046178790459866b6734beb84fb3b90a0c62fd369f18ac5e",
+    "problems/problem_tsp.py": "63ca3d90f6240a9e0c66be3505cd6a5cf323d0ab7813ad662db3e3837fc96170",
+    "options.py": "dd96564a3209772db49fbf59203f42830694ad99c1e53a6f69eb4b8f7f89a25c",
+    "agent/ppo.py": "fa3e3bf1e7bbee4b5fd79f7e3812c5a03b09c4de06acd1d535c3b785ab557bb0",
+    "agent/utils.py": "4b4b715d8434f6ee826401ff378092887f4fd120c75e05b570f9147741126bee",
+    "run.py": "291aab8e15e274fe8cd8bfafd08c578a34bdddb0b46f1e51cad3d63104de8fff"
+  }
+}

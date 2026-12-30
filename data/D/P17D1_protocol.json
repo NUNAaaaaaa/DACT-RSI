@@ -1,0 +1,21 @@
+{
+  "stage": "P17-D1",
+  "design": "fixed before official evaluation",
+  "development": "P11 archive P10D/P10/experiment, 256 training groups and 16 monitoring groups",
+  "development_snapshot_sha256": "91128d45962c7b71457ec8f9d725eafa78a75346bde137edafa048f35b4ce68d",
+  "training_runs_per_arm_per_budget": 16,
+  "paired_runs": [[0,8],[1,9],[2,10],[3,11],[4,12],[5,13],[6,14],[7,15]],
+  "training_order": "0..7 original; 8..15 permuted first 32 groups, preserving roles per group and validation schedule",
+  "training_rounds": 32,
+  "validation_interval": 4,
+  "validation_groups_per_check": 8,
+  "rollback_if_delta_at_most": 1e-12,
+  "memory_scale": 0.05,
+  "early_stop": false,
+  "primary": "all 10000, 1000 steps, mean per-map G(RSI)-G(fixed), percentage points",
+  "secondary": "100, 500 steps; no_known_use; order effects and other contrasts",
+  "bootstrap": "10000 draws, matched pairs of orders and groups of 4 maps, no multiplicity correction",
+  "search_steps": [100,500,1000],
+  "routes_per_map": 4,
+  "history_per_node": 40
+}

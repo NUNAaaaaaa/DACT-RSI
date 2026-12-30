@@ -1,0 +1,37 @@
+{
+  "config": {
+    "name": "formal",
+    "seed": 271226,
+    "budgets": [
+      100,
+      500,
+      1000
+    ],
+    "seeds": 8,
+    "rounds": 32,
+    "monitor_groups": 16,
+    "test_groups": 64,
+    "early_stop": true,
+    "window": 5,
+    "patience": 3,
+    "tolerance_pp": 0.0001,
+    "bootstrap": 1000
+  },
+  "inference": {
+    "spec": {
+      "seed": 271226,
+      "budgets": [
+        100,
+        500,
+        1000
+      ],
+      "numpy": "2.3.5",
+      "source": "2e4b368bf3ba0ab3c3e75e6a81694935cec59082f65cb0071776977f4a78cd75"
+    },
+    "device": "cuda",
+    "model": "NVIDIA GeForce GTX 1050",
+    "torch": "2.6.0+cu118",
+    "platform": "Windows"
+  },
+  "algorithm": "bd434ac98dd5b03b4b26e7037fc91a5e7462f5abc23e63f96e424d43532cc301"
+}
