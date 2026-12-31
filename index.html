@@ -65,7 +65,7 @@
 <div><h3>找出漏选</h3><p>在诊断路线上试遍 100 座城。若最值得挪的城市没进前十，就把它和第十名比较，找出可能影响排名的特征。</p></div>
 <div><h3>换条路线复核</h3><p>在第二条路线上筛选方案，再到第三条路线上复核。只有入选规则的平均增益超过阈值，系统才修改权重。</p></div>
 <div><h3>记下每次尝试</h3><p>落选方案也要复核，结果会影响下一轮的选择。第四条路线只用来测量效果，全程不参与选规则。</p></div>
-</div><figure class="wide "><div class="pan" tabindex="0" role="region" aria-label="RSI 工作流程。诊断漏选、改进规则、递归更新，再用保留的经验指导选点和路线求解。"><div class="art"><img loading="lazy" decoding="async" width="4016" height="2208" alt="RSI 工作流程。诊断漏选、改进规则、递归更新，再用保留的经验指导选点和路线求解。" data-src-name="01-workflow" src="figures/01-workflow.png"></div></div><figcaption>左右滑动查看全图</figcaption></figure><div class="below"><h3>到了新地图，留下什么？</h3><p>选点权重全部归零，留下的是调整方向的得分和历次复核记录。测试时，各组从同一条初始规则出发，每次分工最多改一次规则。</p></div>
+</div><figure class="wide "><div class="pan" tabindex="0" role="region" aria-label="系统找出漏选的城市，复核候选规则，记录每次尝试的结果，再用这些经验选择下一次要移动的城市。"><div class="art"><img loading="lazy" decoding="async" width="4016" height="2208" alt="系统找出漏选的城市，复核候选规则，记录每次尝试的结果，再用这些经验选择下一次要移动的城市。" data-src-name="01-workflow" src="figures/01-workflow.png"></div></div><figcaption>左右滑动查看全图</figcaption></figure><div class="below"><h3>到了新地图，留下什么？</h3><p>选点权重全部归零，留下的是调整方向的得分和历次复核记录。测试时，各组从同一条初始规则出发，每次分工最多改一次规则。</p></div>
 </div></section>
 <section id="quality" class="chapter"><div class="wrap">
  <div class="intro">
