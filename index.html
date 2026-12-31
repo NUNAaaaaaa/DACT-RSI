@@ -118,7 +118,7 @@
  <div class="intro">
  <h2>多练几轮，优势会扩大吗？</h2><p>1,000 步时，从第 32 轮练到第 64 轮，两组平均缩短率的差距从 0.000922 缩小到 0.000655 个百分点。训练时使用经验的优势没有持续扩大。</p></div>
 <div class="trio charts"><figure><h3>DACT 100 步</h3><div class="art"><img loading="lazy" decoding="async" width="1285" height="1289" alt="100 步下，训练和测试都用经验与仅测试时用经验的平均缩短率差随轮次的变化。" data-src-name="09a-100" src="figures/09a-100.png"></div></figure><figure><h3>DACT 500 步</h3><div class="art"><img loading="lazy" decoding="async" width="1285" height="1289" alt="500 步下，训练和测试都用经验与仅测试时用经验的平均缩短率差随轮次的变化。" data-src-name="09b-500" src="figures/09b-500.png"></div></figure><figure><h3>DACT 1,000 步</h3><div class="art"><img loading="lazy" decoding="async" width="1285" height="1289" alt="1,000 步下，训练和测试都用经验与仅测试时用经验的平均缩短率差随轮次的变化。" data-src-name="09c-1000" src="figures/09c-1000.png"></div></figure></div><p class="fine">正值表示训练时也用历史经验的组表现更好。阴影表示 95% 置信区间。</p>
-<div class="below"><h3>步数和轮数有什么区别？</h3><p>搜索步数决定 DACT 在一张地图上搜索多久。训练轮数决定改进器经历几轮反馈。正式实验固定训练 32 轮，每 4 轮验证一次。</p></div>
+<div class="below"><h3>步数和轮数有什么区别？</h3><p>1,000 步是 DACT 在一张地图上搜索路线的步数。挑选城市、比较不同走法的时间另算。训练时，每轮用 4 张地图调整选点规则，共训练 32 轮，每 4 轮验证一次。</p></div>
 </div></section>
 <section id="validation" class="chapter"><div class="wrap">
  <div class="intro">
@@ -131,7 +131,7 @@
 <section class="end wrap">
 <h2>下一张地图，该先看哪十座城？</h2>
 <p>上次没选中的城市，能提示系统该改哪项权重。上次没通过的修改，也能左右这一次的选择。实验中，历史经验的大部分收益来自测试时的选点。训练时也用上这些记录，在 1,000 步下还能多省一点路。</p>
-<p class="scope">独立测试只覆盖均匀分布的百城地图。搜索步数只计算 DACT 的搜索过程，诊断、复核与插入还需要额外计算。</p>
+<p class="scope">独立测试只覆盖均匀分布的百城地图。</p>
 <a href="https://github.com/NUNAaaaaaa/DACT-RSI">在 GitHub 查看实验代码 ↗</a></section>
 </main><footer><div class="wrap"><b>DACT-RSI</b><p>训练与验证共用 1,024 张自建地图，包含均匀分布和聚簇分布。公开测试集来自 DACT，独立测试集在单位正方形内均匀采样，各有 10,000 张地图。十城和百城开场路线用于演示。</p></div></footer>
 <script src="dots.js"></script><script src="research.js"></script></body></html>
