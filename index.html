@@ -11,7 +11,7 @@
  <div class="wrap runway">
   
 <section class="hero">
-   <div class="label">TSP100　 /　 递归自我改进</div>
+   
    <h1>只挪一站，<br><span>能少走多远？</span></h1>
    
 <p>从海港出发，走遍十座城，每座只去一次，最后回到海港。怎样走，路程最短？</p>
@@ -39,7 +39,7 @@
 
 <section id="hundred" class="wrap split hundred" aria-label="从十城示例到百城实验">
  <div>
-  <div class="label">从十城到百城　·　示例</div>
+  
   
 <h2>换成 100 座城，<br>哪座城是“灯湾”？</h2>
   
@@ -59,8 +59,8 @@
 </section>
 
 <section id="method" class="chapter wash"><div class="wrap">
- <div class="intro"><div class="kicker">图 1　 /　 RSI 工作流程</div>
- <h2>漏选一次，下一轮能记住吗？</h2><p>DACT 负责生成路线，网络参数始终不变。选点规则决定先看哪十座城，改进器根据每次尝试的结果，决定下一轮先试哪种改法。</p></div>
+ <div class="intro">
+ <h2>漏选一次，下一轮能记住吗？</h2><p>DACT 负责生成路线，网络参数始终不变。选点规则决定先看哪十座城。递归自我改进（RSI）让系统记住每次修改的结果，用它来决定下一轮先试哪种改法。</p></div>
 <div class="steps">
 <div><h3>找出漏选</h3><p>在诊断路线上试遍 100 座城。若最值得挪的城市没进前十，就把它和第十名比较，找出可能影响排名的特征。</p></div>
 <div><h3>换条路线复核</h3><p>在第二条路线上筛选方案，再到第三条路线上复核。只有入选规则的平均增益超过阈值，系统才修改权重。</p></div>
@@ -68,33 +68,33 @@
 </div><figure class="wide "><div class="pan" tabindex="0" role="region" aria-label="RSI 工作流程。诊断漏选、改进规则、递归更新，再用保留的经验指导选点和路线求解。"><div class="art"><img loading="lazy" decoding="async" width="4016" height="2208" alt="RSI 工作流程。诊断漏选、改进规则、递归更新，再用保留的经验指导选点和路线求解。" data-src-name="01-workflow" src="figures/01-workflow.png"></div></div><figcaption>左右滑动查看全图</figcaption></figure><div class="below"><h3>到了新地图，留下什么？</h3><p>选点权重全部归零，留下的是调整方向的得分和历次复核记录。测试时，各组从同一条初始规则出发，每次分工最多改一次规则。</p></div>
 </div></section>
 <section id="quality" class="chapter"><div class="wrap">
- <div class="intro"><div class="kicker">图 2　 /　 独立测试　·　10,000 张地图</div>
- <h2>改过选点规则，能多省多少路？</h2><p>在 100、500 和 1,000 步中，DACT 搜索 1,000 步时平均路长最短。以这档为例，四次搜索取最短路线，平均路长为 7.825753。按初始规则做单点插入，路线平均缩短 0.086204%。训练和测试都使用历史经验，缩短率达到 0.094007%。</p></div>
+ <div class="intro">
+ <h2>改过选点规则，能多省多少路？</h2><p>在 100、500 和 1,000 步中，DACT 搜索 1,000 步时平均路长最短。在 10,000 张独立测试地图上，每张地图取四次搜索中最短的路线，平均路长为 7.825753。按初始规则做单点插入，路线平均缩短 0.086204%。训练和测试都使用历史经验，缩短率达到 0.094007%。</p></div>
 <div class="duo charts">
 <figure><h3>与初始规则比较</h3><div class="art"><img loading="lazy" decoding="async" width="1968" height="1193" alt="三档平均缩短率分别多出 0.008742、0.009536 和 0.007803 个百分点。" data-src-name="02a-initial" src="figures/02a-initial.png"></div><figcaption>1,000 步时，平均缩短率提高 <b>0.007803</b> 个百分点。大部分路程在按初始规则做单点插入时就已省下。</figcaption></figure>
 <figure><h3>与仅用当轮反馈比较</h3><div class="art"><img loading="lazy" decoding="async" width="1968" height="1193" alt="三档平均缩短率分别多出 0.004022、0.004390 和 0.003709 个百分点。" data-src-name="02b-feedback" src="figures/02b-feedback.png"></div><figcaption>两组都会根据漏选调整权重。1,000 步时，使用历史经验的组多省了 <b>0.003709</b> 个百分点。</figcaption></figure>
 </div>
-<p class="fine">图 2、6、10 中，短竖线表示平均缩短率之差，色带表示 95% 置信区间。单位为百分点。</p>
+<p class="fine">短竖线表示平均缩短率相差多少个百分点，色带表示 95% 置信区间。</p>
 <div class="below"><h3>复核通过，换条路线还管用吗？</h3><p>一次合成地图实验里，四张地图共用一套权重。调整后，复核路线的平均缩短率高了 0.079166 个百分点，换到测量路线，反而低了 0.117390 个百分点。</p></div>
 </div></section>
 <section id="rank" class="chapter wash"><div class="wrap">
- <div class="intro"><div class="kicker">图 3　 /　 漏选反馈　·　城市排名</div>
+ <div class="intro">
  <h2>第十名，刚好入选。</h2><p>系统调低了城市两侧边长之和的权重。城市 17 从第 12 名升到第 10 名，刚好进入检查范围。同一次调整让另一张地图上的城市 75 从第 7 名落到第 12 名。</p></div>
 <figure class="wide rank"><div class="pan" tabindex="0" role="region" aria-label="城市 17 进入前十，城市 75 跌出前十。"><div class="art"><img loading="lazy" decoding="async" width="3520" height="712" alt="城市 17 进入前十，城市 75 跌出前十。" data-src-name="03-rank" src="figures/03-rank.png"></div></div><figcaption>左右滑动查看全图</figcaption></figure><p class="fine">城市 75 落选后，系统错过了一次能让路长减少 0.028264 的移动。</p>
 </div></section>
 <section id="insert" class="chapter"><div class="wrap">
- <div class="intro"><div class="kicker">图 4　 /　 单点插入　·　城市 17</div>
+ <div class="intro">
  <h2>把城市 17 挪到哪里？</h2><p>从城市 15 和 45 之间取出城市 17，把它插到城市 53 和 12 之间。其他城市的先后顺序都不变。</p></div>
 <figure class="wide route"><div class="pan" tabindex="0" role="region" aria-label="城市 17 插入前后的局部路线。插入前连接 15 和 45，插入后连接 53 和 12。"><div class="art"><img loading="lazy" decoding="async" width="3520" height="904" alt="城市 17 插入前后的局部路线。插入前连接 15 和 45，插入后连接 53 和 12。" data-src-name="04-insertion" src="figures/04-insertion.png"></div></div><figcaption>左右滑动查看全图</figcaption></figure><div class="below"><h3>3.397377　→　3.373135</h3><p>这张地图的路长缩短了 0.024242。初始规则会移动城市 76。改为移动城市 17，路程又少了约 0.01047。</p></div>
 </div></section>
 <section id="history" class="chapter wash"><div class="wrap">
- <div class="intro"><div class="kicker">图 5　 /　 当轮反馈与历史经验</div>
- <h2>经验用在哪一步，<span>差别最大？</span></h2><p>先让系统根据当轮漏选改规则，再让它在测试时查阅以往的复核记录，最后让这些记录也参与训练时的选择。下图每一列，都和前一步比较。</p></div>
+ <div class="intro">
+ <h2>经验用在哪一步，<span>差别最大？</span></h2><p>先让系统根据当轮漏选改规则，再让它在测试时查阅以往的复核记录，最后让这些记录也参与训练时的选择。每一步都和前一步比较。</p></div>
 <figure class="wide effectsPlot"><div class="pan" tabindex="0" role="region" aria-label="三档搜索步数下，依次加入当轮反馈、测试时的经验、训练时的经验。误差线为 95% 置信区间。"><div class="art"><img loading="lazy" decoding="async" width="3450" height="1480" alt="三档搜索步数下，依次加入当轮反馈、测试时的经验、训练时的经验。误差线为 95% 置信区间。" data-src-name="05-history" src="figures/05-history.png"></div></div><figcaption>左右滑动查看全图</figcaption></figure><p class="fine">误差线表示 95% 置信区间。以下三项均为 1,000 步下平均缩短率的增益，单位为百分点。</p>
 <div class="numbers gains"><div><b>+0.004094</b>用当轮反馈调整权重</div><div><b>+0.003458</b>测试时查阅历史</div><div><b>+0.000250</b>训练时也查阅历史</div></div><div class="below"><h3>一次没通过的修改，<br>改变了下一轮的选择</h3><p>第 1 轮，提高边缺失次数的权重没能通过复核。第 2 轮，两条候选规则的即时评分同为 0.024029。计入上一轮的失败记录，第一条的综合评分降至 0.011300，第二条因此入选。它通过了复核，平均缩短率提高了 0.096526 个百分点。去掉那条失败记录再算，系统会选中第一条，复核后保留原规则。</p></div>
 </div></section>
 <section id="primary" class="chapter"><div class="wrap">
- <div class="intro"><div class="kicker">图 6　 /　 公开测试与独立测试</div>
+ <div class="intro">
  <h2>换一批地图，差距还有多大？</h2><p>两组在测试时都能用历史经验，只有一组在训练时也用。先在 DACT 的 10,000 张公开地图上比较，再用另外生成的 10,000 张地图独立测试。两次都从四条路线中取最短的一条。</p></div>
 <div class="duo charts">
 <figure><h3>公开测试集</h3><div class="art"><img loading="lazy" decoding="async" width="1968" height="1193" alt="100、500、1,000 步的差值分别为 0.000363、−0.000157、0.000269 个百分点。" data-src-name="06a-public" src="figures/06a-public.png"></div><figcaption>1,000 步时，按单条路线评价，两组相差 <b>0.000377</b> 个百分点。四路取优后，差距缩小到 <b>0.000269</b> 个百分点。</figcaption></figure>
@@ -102,33 +102,33 @@
 </div>
 <div class="focus"><div><strong>+0.000250</strong> 个百分点<small>独立测试 · 1,000 步下的额外增益</small></div><p>95% 置信区间为 [0.000096, 0.000426]，整体高于零。换到 500 步，差值为 −0.000212 个百分点，区间包含零。训练时利用经验的收益随搜索步数而变。</p></div></div></section>
 <section id="maps" class="chapter wash"><div class="wrap">
- <div class="intro"><div class="kicker">图 7　 /　 逐图比较　·　独立测试</div>
+ <div class="intro">
  <h2>一万张地图，<span>有多少张走得更短？</span></h2><p>在 1,000 步下，先把每张地图的路长按 16 次训练取平均，再比较两组。将近四分之三的地图上，两组走得一样远。</p></div>
 <div class="numbers"><div><b>1,582</b>张地图上，两阶段都用经验的路线更短</div><div><b>7,390</b>张地图上，两组持平</div><div><b>1,028</b>张地图上，仅测试时用经验的路线更短</div></div><figure class="wide distribution"><div class="pan" tabindex="0" role="region" aria-label="训练和测试都用经验的组，在 100、500、1,000 步下分别有 16.06%、13.31%、15.82% 的地图路线更短。"><div class="art"><img loading="lazy" decoding="async" width="4016" height="1389" alt="训练和测试都用经验的组，在 100、500、1,000 步下分别有 16.06%、13.31%、15.82% 的地图路线更短。" data-src-name="07-maps" src="figures/07-maps.png"></div></div><figcaption>左右滑动查看全图</figcaption></figure><p class="fine">两组平均路长之差的绝对值不超过 10⁻¹⁰ 时记为持平。</p>
 </div></section>
 <section id="order" class="chapter"><div class="wrap">
- <div class="intro"><div class="kicker">图 8　 /　 训练顺序　·　1,000 步</div>
- <h2>同样的地图，换个顺序会怎样？</h2><p>16 次训练分成 8 组。每组用相同的地图和验证安排，只改变地图出现的顺序。16 次里有 12 次，训练时也用历史经验的组表现更好。</p></div>
+ <div class="intro">
+ <h2>同样的地图，换个顺序会怎样？</h2><p>DACT 每次搜索 1,000 步。16 次训练分成 8 组。每组用相同的地图和验证安排，只改变地图出现的顺序。16 次里有 12 次，训练时也用历史经验的组表现更好。</p></div>
 <div class="duo charts">
 <figure><h3>同一批地图，两种顺序</h3><div class="art"><img loading="lazy" decoding="async" width="1968" height="1779" alt="8 组中有 4 组的优劣发生反转。" data-src-name="08a-order" src="figures/08a-order.png"></div><figcaption>换个顺序，<b>4 组</b>的领先方发生反转。每组两次训练取平均，8 组里有 7 组的增益为正。</figcaption></figure>
 <figure><h3>每次去掉一个训练组</h3><div class="art"><img loading="lazy" decoding="async" width="1968" height="1779" alt="逐一剔除各组后，其余七组的平均增益均为正。" data-src-name="08b-exclusion" src="figures/08b-exclusion.png"></div><figcaption>无论去掉哪一组，其余七组的平均增益都在 <b>0.000205 至 0.000287</b> 个百分点之间。</figcaption></figure>
 </div>
 </div></section>
 <section id="training" class="chapter wash"><div class="wrap">
- <div class="intro"><div class="kicker">图 9　 /　 开发阶段　·　训练轮数</div>
+ <div class="intro">
  <h2>多练几轮，优势会扩大吗？</h2><p>1,000 步时，从第 32 轮练到第 64 轮，两组平均缩短率的差距从 0.000922 缩小到 0.000655 个百分点。训练时使用经验的优势没有持续扩大。</p></div>
 <div class="trio charts"><figure><h3>DACT 100 步</h3><div class="art"><img loading="lazy" decoding="async" width="1285" height="1289" alt="100 步下，训练和测试都用经验与仅测试时用经验的平均缩短率差随轮次的变化。" data-src-name="09a-100" src="figures/09a-100.png"></div></figure><figure><h3>DACT 500 步</h3><div class="art"><img loading="lazy" decoding="async" width="1285" height="1289" alt="500 步下，训练和测试都用经验与仅测试时用经验的平均缩短率差随轮次的变化。" data-src-name="09b-500" src="figures/09b-500.png"></div></figure><figure><h3>DACT 1,000 步</h3><div class="art"><img loading="lazy" decoding="async" width="1285" height="1289" alt="1,000 步下，训练和测试都用经验与仅测试时用经验的平均缩短率差随轮次的变化。" data-src-name="09c-1000" src="figures/09c-1000.png"></div></figure></div><p class="fine">正值表示训练时也用历史经验的组表现更好。阴影表示 95% 置信区间。</p>
 <div class="below"><h3>步数和轮数有什么区别？</h3><p>搜索步数决定 DACT 在一张地图上搜索多久。训练轮数决定改进器经历几轮反馈。正式实验固定训练 32 轮，每 4 轮验证一次。</p></div>
 </div></section>
 <section id="validation" class="chapter"><div class="wrap">
- <div class="intro"><div class="kicker">图 10　 /　 周期性验证与版本回退</div>
+ <div class="intro">
  <h2>哪些更新值得留下？</h2><p>每轮复核只评价当前规则。每四轮，系统再用一批验证地图比较新旧改进器。新版本表现更好才保留，否则退回旧版本。1,000 步时，8 次验证平均保留了 4.19 次更新。</p></div>
 <div class="duo charts">
 <figure><h3>与全部保留比较</h3><div class="art"><img loading="lazy" decoding="async" width="1968" height="1193" alt="按验证结果选择版本的增益依次为 0.000901、0.000888、0.000848 个百分点。" data-src-name="10a-all" src="figures/10a-all.png"></div><figcaption>1,000 步时，按验证结果选择版本，平均缩短率高出 <b>0.000848</b> 个百分点。100 步和 500 步的置信区间都包含零。</figcaption></figure>
 <figure><h3>与随机保留比较</h3><div class="art"><img loading="lazy" decoding="async" width="1968" height="1193" alt="相对等次数随机保留的增益依次为 0.000983、0.000804、0.000856 个百分点。" data-src-name="10b-random" src="figures/10b-random.png"></div><figcaption>保留次数相同，三档步数下按验证表现选择都优于随机保留。1,000 步时，增益为 <b>0.000856</b> 个百分点。</figcaption></figure>
 </div>
 </div></section>
-<section class="end wrap"><div class="kicker">DACT-RSI　 /　 TSP100</div>
+<section class="end wrap">
 <h2>下一张地图，该先看哪十座城？</h2>
 <p>上次没选中的城市，能提示系统该改哪项权重。上次没通过的修改，也能左右这一次的选择。实验中，历史经验的大部分收益来自测试时的选点。训练时也用上这些记录，在 1,000 步下还能多省一点路。</p>
 <p class="scope">独立测试只覆盖均匀分布的百城地图。搜索步数只计算 DACT 的搜索过程，诊断、复核与插入还需要额外计算。</p>
