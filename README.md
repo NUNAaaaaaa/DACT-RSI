@@ -1,5 +1,7 @@
 # DACT-RSI
 
+[查看实验网页 ↗](https://nunaaaaaaa.github.io/DACT-RSI/) · [RSI 工作流程](https://nunaaaaaaa.github.io/DACT-RSI/#method) · [实验结果](https://nunaaaaaaa.github.io/DACT-RSI/#quality)
+
 在100座城市的旅行商问题中，DACT 先搜索路线，RSI 再根据路线反馈调整选点规则。实验比较两种做法。递归采集用更新后的规则收集下一轮经验，固定采集始终用同一套规则收集经验。两种方法都保留历史记录。
 
 ## 运行
