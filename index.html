@@ -118,7 +118,7 @@
  <div class="intro">
  <h2>多练几轮，优势会扩大吗？</h2><p>1,000 步时，从第 32 轮练到第 64 轮，两组平均缩短率的差距从 0.000922 缩小到 0.000655 个百分点。训练时使用经验的优势没有持续扩大。</p></div>
 <div class="trio charts"><figure><h3>DACT 100 步</h3><div class="art"><img loading="lazy" decoding="async" width="1285" height="1289" alt="100 步下，训练和测试都用经验与仅测试时用经验的平均缩短率差随轮次的变化。" data-src-name="09a-100" src="figures/09a-100.png"></div></figure><figure><h3>DACT 500 步</h3><div class="art"><img loading="lazy" decoding="async" width="1285" height="1289" alt="500 步下，训练和测试都用经验与仅测试时用经验的平均缩短率差随轮次的变化。" data-src-name="09b-500" src="figures/09b-500.png"></div></figure><figure><h3>DACT 1,000 步</h3><div class="art"><img loading="lazy" decoding="async" width="1285" height="1289" alt="1,000 步下，训练和测试都用经验与仅测试时用经验的平均缩短率差随轮次的变化。" data-src-name="09c-1000" src="figures/09c-1000.png"></div></figure></div><p class="fine">正值表示训练时也用历史经验的组表现更好。阴影表示 95% 置信区间。</p>
-<div class="below"><h3>步数和轮数有什么区别？</h3><p>1,000 步是 DACT 在一张地图上搜索路线的步数。挑选城市、比较不同走法的时间另算。训练时，每轮用 4 张地图调整选点规则，共训练 32 轮，每 4 轮验证一次。</p></div>
+<div class="below"><h3>步数和轮数有什么区别？</h3><p>DACT 在每张地图上搜索 100、500 或 1,000 步。每轮训练，改进器用 4 张地图调整选点规则。正式实验共训练 32 轮，每 4 轮验证一次。</p></div>
 </div></section>
 <section id="validation" class="chapter"><div class="wrap">
  <div class="intro">
