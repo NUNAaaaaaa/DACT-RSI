@@ -3,7 +3,31 @@
 <meta name="color-scheme" content="light dark">
 <title>DACT-RSI 旅行商问题中的递归自我改进</title>
 <meta name="description" content="用 100 座城市的路线，研究递归自我改进如何影响选点策略。">
-<link rel="stylesheet" href="research.css"><link rel="canonical" href="https://nunaaaaaaa.github.io/DACT-RSI/"><meta property="og:title" content="DACT-RSI 旅行商问题中的递归自我改进"><meta property="og:description" content="一百座城市，只能挑十座试着移动。上一次漏选，能让下一次选得更准吗？"><meta property="og:url" content="https://nunaaaaaaa.github.io/DACT-RSI/"></head><body>
+<link rel="stylesheet" href="research.css"><link rel="canonical" href="https://nunaaaaaaa.github.io/DACT-RSI/"><meta property="og:title" content="DACT-RSI 旅行商问题中的递归自我改进"><meta property="og:description" content="一百座城市，只能挑十座试着移动。上一次漏选，能让下一次选得更准吗？"><meta property="og:url" content="https://nunaaaaaaa.github.io/DACT-RSI/"><style>
+main{overflow-x:clip}
+#hundred{position:relative;isolation:isolate;row-gap:16px}
+#hundred::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:linear-gradient(var(--soft),var(--paper) 54%);z-index:-1}
+#hundred .tour{background:none;border-radius:0}
+#hundred .map{grid-column:2;grid-row:1/3}
+#hundred .pick{align-self:end}
+#hundred .miss{align-self:start}
+#hundred figcaption span:first-child:before{background:var(--blue);border-radius:2px}
+#hundred figcaption span:last-child:before{background:var(--orange);border-radius:50%}
+#hundred .thread{stroke-width:2.35}
+#hundred .pin{transition:opacity .38s ease}
+#hundred .tour rect{transition:fill .35s,rx .35s}
+#hundred.waiting .pin{opacity:0}
+#hundred.waiting .tour rect{fill:var(--gray);rx:6px}
+#hundred.ready .pin{transition-delay:.42s}
+.end.wrap p{max-width:620px;text-wrap:pretty}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:25px}
+footer a{font-size:14px}
+@media(max-width:900px){#hundred .map{grid-area:auto}#hundred{row-gap:24px}#hundred .map figcaption{margin:6px 0}#hundred .tour{max-height:42svh}#hundred .tour text{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){
+#hundred.ready .thread{animation:trace .68s ease-out}
+@keyframes trace{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+}
+</style></head><body>
 
 <header class="wrap"><b><svg width="29" height="25" viewBox="0 0 29 25" aria-hidden="true"><path d="M4 19 L12 4 L25 16 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="4" cy="19" r="3.5" fill="#8BAFCB"/><circle cx="12" cy="4" r="3.5" fill="#BF8291"/><circle cx="25" cy="16" r="3.5" fill="#86B7A6"/></svg>DACT-RSI</b><a href="https://github.com/NUNAaaaaaa/DACT-RSI" aria-label="前往 GitHub 查看 DACT-RSI 实验代码">GitHub 源码 ↗</a></header>
 <main><div class="progress" aria-hidden="true"></div>
@@ -37,30 +61,24 @@
  </div>
 </div>
 
-<section id="hundred" class="wrap split hundred" aria-label="从十城示例到百城实验">
- <div>
-  
-  
-<h2>换成 100 座城，<br>哪座城是“灯湾”？</h2>
-  
-<p>把一座城从路线里抽出来，再放到另一个位置，叫作<strong>单点插入</strong>。这次，双视角协同 Transformer（DACT）先排好 100 座城的顺序，我们只挑 10 座试着挪一挪。</p>
-  
-<p>初始规则看的是跳过哪座城能省下最多路程。可这座城终究要去，把它插回路线也有代价。</p>
-  
-<p>算上插回去的路程，这张示例地图上最值得移动的城市只排在<span class="apricot">第 17 名</span>。</p>
- </div>
- 
+<section id="hundred" class="wrap split hundred" aria-label="百城路线示例">
+<div class="pick">
+<h2>100 座城，先试哪 10 座？</h2>
+<p>把灯湾挪到回程，其他站的顺序都不变。这样的调整叫<strong>单点插入</strong>。</p>
+<p>要给 100 座城逐一试出最合适的位置，得花不少时间。我们先按跳过每一站能省下的路程排个序，只试前 10 名。</p>
+</div>
 <figure class="map"><svg viewBox="0 0 644 559" class="tour" role="img" aria-label="100 城闭合路线。方形标出初选前十名，杏橙色标出第十七名。">
-<defs><pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".95" fill="#8BAFCB" opacity=".31"/></pattern></defs>
-<rect width="644" height="559" fill="url(#dotGrid)"/>
-<path d="M522.30,149.50 546.20,143.48 535.19,160.66 560.48,168.92 508.35,315.00 458.91,311.32 448.99,317.05 454.08,326.41 448.83,338.67 443.19,348.34 436.24,368.06 425.53,421.02 408.03,434.32 397.75,439.65 388.21,443.76 369.44,454.44 404.88,456.64 411.83,466.06 427.99,459.53 430.18,458.63 445.94,478.69 426.25,497.02 413.29,495.06 413.39,480.12 390.53,472.51 380.90,485.92 378.24,509.24 397.57,516.05 380.33,522.29 355.25,508.54 357.62,476.16 331.04,464.16 275.20,411.14 256.28,414.93 239.62,413.30 253.25,388.00 264.63,385.68 278.46,385.19 282.28,378.39 272.16,365.42 235.72,370.74 223.13,382.86 223.15,406.40 216.83,412.19 213.51,418.25 194.96,390.01 137.77,403.52 84.06,312.31 59.94,278.02 83.15,275.64 100.45,280.12 121.93,272.56 135.05,261.94 139.69,250.42 123.51,253.80 97.86,195.85 130.33,217.78 129.13,208.75 141.72,200.20 156.52,230.78 163.10,218.29 172.85,219.48 187.56,230.81 154.77,235.45 145.17,238.82 154.06,275.00 136.08,287.12 177.78,339.11 223.03,311.00 233.62,355.46 236.43,356.94 270.15,344.78 359.00,301.15 375.95,333.61 384.51,348.87 385.25,345.75 408.71,366.38 432.88,344.08 429.02,336.13 419.45,325.83 416.99,328.57 417.13,325.69 399.20,322.77 413.82,276.25 478.30,100.96 520.75,92.58 508.66,79.41 502.02,67.99 521.01,30.06 544.12,69.85 555.51,70.04 556.60,72.41 557.21,79.94 583.20,112.80 570.97,106.67 573.13,104.16 540.91,91.78 531.55,92.17 529.78,108.32 536.96,123.93Z" fill="none" stroke="#8BAFCB" stroke-width="2.7" stroke-linejoin="round"/><rect x="516.30" y="143.50" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="546.20" cy="143.48" r="4" fill="var(--gray)" /><circle cx="535.19" cy="160.66" r="4" fill="var(--gray)" /><circle cx="560.48" cy="168.92" r="4" fill="var(--gray)" /><rect x="502.35" y="309.00" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="458.91" cy="311.32" r="4" fill="var(--gray)" /><circle cx="448.99" cy="317.05" r="4" fill="var(--gray)" /><circle cx="454.08" cy="326.41" r="4" fill="var(--gray)" /><circle cx="448.83" cy="338.67" r="4" fill="var(--gray)" /><circle cx="443.19" cy="348.34" r="4" fill="var(--gray)" /><circle cx="436.24" cy="368.06" r="4" fill="var(--gray)" /><circle cx="425.53" cy="421.02" r="4" fill="var(--gray)" /><circle cx="408.03" cy="434.32" r="4" fill="var(--gray)" /><circle cx="397.75" cy="439.65" r="4" fill="var(--gray)" /><circle cx="388.21" cy="443.76" r="4" fill="var(--gray)" /><rect x="363.44" y="448.44" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="404.88" cy="456.64" r="4" fill="var(--gray)" /><circle cx="411.83" cy="466.06" r="4" fill="var(--gray)" /><circle cx="427.99" cy="459.53" r="4" fill="var(--gray)" /><circle cx="430.18" cy="458.63" r="4" fill="var(--gray)" /><circle cx="445.94" cy="478.69" r="4" fill="var(--gray)" /><circle cx="426.25" cy="497.02" r="4" fill="var(--gray)" /><circle cx="413.29" cy="495.06" r="4" fill="var(--gray)" /><circle cx="413.39" cy="480.12" r="4" fill="var(--gray)" /><circle cx="390.53" cy="472.51" r="4" fill="var(--gray)" /><circle cx="380.90" cy="485.92" r="4" fill="var(--gray)" /><circle cx="378.24" cy="509.24" r="4" fill="var(--gray)" /><circle cx="397.57" cy="516.05" r="4" fill="var(--gray)" /><circle cx="380.33" cy="522.29" r="4" fill="var(--gray)" /><circle cx="355.25" cy="508.54" r="4" fill="var(--gray)" /><circle cx="357.62" cy="476.16" r="4" fill="var(--gray)" /><circle cx="331.04" cy="464.16" r="4" fill="var(--gray)" /><circle cx="275.20" cy="411.14" r="4" fill="var(--gray)" /><circle cx="256.28" cy="414.93" r="4" fill="var(--gray)" /><circle cx="239.62" cy="413.30" r="4" fill="var(--gray)" /><circle cx="253.25" cy="388.00" r="4" fill="var(--gray)" /><circle cx="264.63" cy="385.68" r="4" fill="var(--gray)" /><circle cx="278.46" cy="385.19" r="4" fill="var(--gray)" /><circle cx="282.28" cy="378.39" r="4" fill="var(--gray)" /><circle cx="272.16" cy="365.42" r="4" fill="var(--gray)" /><circle cx="235.72" cy="370.74" r="4" fill="var(--gray)" /><circle cx="223.13" cy="382.86" r="4" fill="var(--gray)" /><circle cx="223.15" cy="406.40" r="4" fill="var(--gray)" /><circle cx="216.83" cy="412.19" r="4" fill="var(--gray)" /><circle cx="213.51" cy="418.25" r="4" fill="var(--gray)" /><circle cx="194.96" cy="390.01" r="4" fill="var(--gray)" /><rect x="131.77" y="397.52" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="84.06" cy="312.31" r="4" fill="var(--gray)" /><rect x="53.94" y="272.02" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="83.15" cy="275.64" r="4" fill="var(--gray)" /><circle cx="100.45" cy="280.12" r="4" fill="var(--gray)" /><circle cx="121.93" cy="272.56" r="4" fill="var(--gray)" /><circle cx="135.05" cy="261.94" r="4" fill="var(--gray)" /><circle cx="139.69" cy="250.42" r="4" fill="var(--gray)" /><circle cx="123.51" cy="253.80" r="4" fill="var(--gray)" /><rect x="91.86" y="189.85" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="130.33" cy="217.78" r="4" fill="var(--gray)" /><circle cx="129.13" cy="208.75" r="4" fill="var(--gray)" /><circle cx="141.72" cy="200.20" r="4" fill="var(--gray)" /><circle cx="163.10" cy="218.29" r="4" fill="var(--gray)" /><circle cx="172.85" cy="219.48" r="4" fill="var(--gray)" /><circle cx="187.56" cy="230.81" r="4" fill="var(--gray)" /><circle cx="154.77" cy="235.45" r="4" fill="var(--gray)" /><circle cx="145.17" cy="238.82" r="4" fill="var(--gray)" /><circle cx="154.06" cy="275.00" r="4" fill="var(--gray)" /><circle cx="136.08" cy="287.12" r="4" fill="var(--gray)" /><rect x="171.78" y="333.11" width="12" height="12" fill="var(--blue)" rx="2.8"/><rect x="217.03" y="305.00" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="233.62" cy="355.46" r="4" fill="var(--gray)" /><circle cx="236.43" cy="356.94" r="4" fill="var(--gray)" /><circle cx="270.15" cy="344.78" r="4" fill="var(--gray)" /><rect x="353.00" y="295.15" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="375.95" cy="333.61" r="4" fill="var(--gray)" /><circle cx="384.51" cy="348.87" r="4" fill="var(--gray)" /><circle cx="385.25" cy="345.75" r="4" fill="var(--gray)" /><circle cx="408.71" cy="366.38" r="4" fill="var(--gray)" /><circle cx="432.88" cy="344.08" r="4" fill="var(--gray)" /><circle cx="429.02" cy="336.13" r="4" fill="var(--gray)" /><circle cx="419.45" cy="325.83" r="4" fill="var(--gray)" /><circle cx="416.99" cy="328.57" r="4" fill="var(--gray)" /><circle cx="417.13" cy="325.69" r="4" fill="var(--gray)" /><circle cx="399.20" cy="322.77" r="4" fill="var(--gray)" /><circle cx="413.82" cy="276.25" r="4" fill="var(--gray)" /><circle cx="478.30" cy="100.96" r="4" fill="var(--gray)" /><circle cx="520.75" cy="92.58" r="4" fill="var(--gray)" /><circle cx="508.66" cy="79.41" r="4" fill="var(--gray)" /><circle cx="502.02" cy="67.99" r="4" fill="var(--gray)" /><rect x="515.01" y="24.06" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="544.12" cy="69.85" r="4" fill="var(--gray)" /><circle cx="555.51" cy="70.04" r="4" fill="var(--gray)" /><circle cx="556.60" cy="72.41" r="4" fill="var(--gray)" /><circle cx="557.21" cy="79.94" r="4" fill="var(--gray)" /><circle cx="583.20" cy="112.80" r="4" fill="var(--gray)" /><circle cx="570.97" cy="106.67" r="4" fill="var(--gray)" /><circle cx="573.13" cy="104.16" r="4" fill="var(--gray)" /><circle cx="540.91" cy="91.78" r="4" fill="var(--gray)" /><circle cx="531.55" cy="92.17" r="4" fill="var(--gray)" /><circle cx="529.78" cy="108.32" r="4" fill="var(--gray)" /><circle cx="536.96" cy="123.93" r="4" fill="var(--gray)" /><path d="M156.52,230.78 L157,138 130,109 55,109" fill="none" stroke="var(--orange)" stroke-width="1.6"/>
-<circle cx="156.52" cy="230.78" r="16" fill="#DEA47E" opacity=".28"/><circle cx="156.52" cy="230.78" r="7" fill="var(--orange)" stroke="var(--paper)" stroke-width="2"/>
-<text x="55" y="94" fill="var(--orange)" font-size="24" font-weight="650">初选第 17 名</text></svg><figcaption><span>普通城市</span><span>初选前 10 名</span><span>漏选城市</span></figcaption></figure>
-</section>
 
+<path class="thread" pathLength="1" d="M522.30,149.50 546.20,143.48 535.19,160.66 560.48,168.92 508.35,315.00 458.91,311.32 448.99,317.05 454.08,326.41 448.83,338.67 443.19,348.34 436.24,368.06 425.53,421.02 408.03,434.32 397.75,439.65 388.21,443.76 369.44,454.44 404.88,456.64 411.83,466.06 427.99,459.53 430.18,458.63 445.94,478.69 426.25,497.02 413.29,495.06 413.39,480.12 390.53,472.51 380.90,485.92 378.24,509.24 397.57,516.05 380.33,522.29 355.25,508.54 357.62,476.16 331.04,464.16 275.20,411.14 256.28,414.93 239.62,413.30 253.25,388.00 264.63,385.68 278.46,385.19 282.28,378.39 272.16,365.42 235.72,370.74 223.13,382.86 223.15,406.40 216.83,412.19 213.51,418.25 194.96,390.01 137.77,403.52 84.06,312.31 59.94,278.02 83.15,275.64 100.45,280.12 121.93,272.56 135.05,261.94 139.69,250.42 123.51,253.80 97.86,195.85 130.33,217.78 129.13,208.75 141.72,200.20 156.52,230.78 163.10,218.29 172.85,219.48 187.56,230.81 154.77,235.45 145.17,238.82 154.06,275.00 136.08,287.12 177.78,339.11 223.03,311.00 233.62,355.46 236.43,356.94 270.15,344.78 359.00,301.15 375.95,333.61 384.51,348.87 385.25,345.75 408.71,366.38 432.88,344.08 429.02,336.13 419.45,325.83 416.99,328.57 417.13,325.69 399.20,322.77 413.82,276.25 478.30,100.96 520.75,92.58 508.66,79.41 502.02,67.99 521.01,30.06 544.12,69.85 555.51,70.04 556.60,72.41 557.21,79.94 583.20,112.80 570.97,106.67 573.13,104.16 540.91,91.78 531.55,92.17 529.78,108.32 536.96,123.93Z" fill="none" stroke="#8BAFCB" stroke-width="2.7" stroke-linejoin="round"/><rect x="516.30" y="143.50" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="546.20" cy="143.48" r="4" fill="var(--gray)" /><circle cx="535.19" cy="160.66" r="4" fill="var(--gray)" /><circle cx="560.48" cy="168.92" r="4" fill="var(--gray)" /><rect x="502.35" y="309.00" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="458.91" cy="311.32" r="4" fill="var(--gray)" /><circle cx="448.99" cy="317.05" r="4" fill="var(--gray)" /><circle cx="454.08" cy="326.41" r="4" fill="var(--gray)" /><circle cx="448.83" cy="338.67" r="4" fill="var(--gray)" /><circle cx="443.19" cy="348.34" r="4" fill="var(--gray)" /><circle cx="436.24" cy="368.06" r="4" fill="var(--gray)" /><circle cx="425.53" cy="421.02" r="4" fill="var(--gray)" /><circle cx="408.03" cy="434.32" r="4" fill="var(--gray)" /><circle cx="397.75" cy="439.65" r="4" fill="var(--gray)" /><circle cx="388.21" cy="443.76" r="4" fill="var(--gray)" /><rect x="363.44" y="448.44" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="404.88" cy="456.64" r="4" fill="var(--gray)" /><circle cx="411.83" cy="466.06" r="4" fill="var(--gray)" /><circle cx="427.99" cy="459.53" r="4" fill="var(--gray)" /><circle cx="430.18" cy="458.63" r="4" fill="var(--gray)" /><circle cx="445.94" cy="478.69" r="4" fill="var(--gray)" /><circle cx="426.25" cy="497.02" r="4" fill="var(--gray)" /><circle cx="413.29" cy="495.06" r="4" fill="var(--gray)" /><circle cx="413.39" cy="480.12" r="4" fill="var(--gray)" /><circle cx="390.53" cy="472.51" r="4" fill="var(--gray)" /><circle cx="380.90" cy="485.92" r="4" fill="var(--gray)" /><circle cx="378.24" cy="509.24" r="4" fill="var(--gray)" /><circle cx="397.57" cy="516.05" r="4" fill="var(--gray)" /><circle cx="380.33" cy="522.29" r="4" fill="var(--gray)" /><circle cx="355.25" cy="508.54" r="4" fill="var(--gray)" /><circle cx="357.62" cy="476.16" r="4" fill="var(--gray)" /><circle cx="331.04" cy="464.16" r="4" fill="var(--gray)" /><circle cx="275.20" cy="411.14" r="4" fill="var(--gray)" /><circle cx="256.28" cy="414.93" r="4" fill="var(--gray)" /><circle cx="239.62" cy="413.30" r="4" fill="var(--gray)" /><circle cx="253.25" cy="388.00" r="4" fill="var(--gray)" /><circle cx="264.63" cy="385.68" r="4" fill="var(--gray)" /><circle cx="278.46" cy="385.19" r="4" fill="var(--gray)" /><circle cx="282.28" cy="378.39" r="4" fill="var(--gray)" /><circle cx="272.16" cy="365.42" r="4" fill="var(--gray)" /><circle cx="235.72" cy="370.74" r="4" fill="var(--gray)" /><circle cx="223.13" cy="382.86" r="4" fill="var(--gray)" /><circle cx="223.15" cy="406.40" r="4" fill="var(--gray)" /><circle cx="216.83" cy="412.19" r="4" fill="var(--gray)" /><circle cx="213.51" cy="418.25" r="4" fill="var(--gray)" /><circle cx="194.96" cy="390.01" r="4" fill="var(--gray)" /><rect x="131.77" y="397.52" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="84.06" cy="312.31" r="4" fill="var(--gray)" /><rect x="53.94" y="272.02" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="83.15" cy="275.64" r="4" fill="var(--gray)" /><circle cx="100.45" cy="280.12" r="4" fill="var(--gray)" /><circle cx="121.93" cy="272.56" r="4" fill="var(--gray)" /><circle cx="135.05" cy="261.94" r="4" fill="var(--gray)" /><circle cx="139.69" cy="250.42" r="4" fill="var(--gray)" /><circle cx="123.51" cy="253.80" r="4" fill="var(--gray)" /><rect x="91.86" y="189.85" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="130.33" cy="217.78" r="4" fill="var(--gray)" /><circle cx="129.13" cy="208.75" r="4" fill="var(--gray)" /><circle cx="141.72" cy="200.20" r="4" fill="var(--gray)" /><circle cx="163.10" cy="218.29" r="4" fill="var(--gray)" /><circle cx="172.85" cy="219.48" r="4" fill="var(--gray)" /><circle cx="187.56" cy="230.81" r="4" fill="var(--gray)" /><circle cx="154.77" cy="235.45" r="4" fill="var(--gray)" /><circle cx="145.17" cy="238.82" r="4" fill="var(--gray)" /><circle cx="154.06" cy="275.00" r="4" fill="var(--gray)" /><circle cx="136.08" cy="287.12" r="4" fill="var(--gray)" /><rect x="171.78" y="333.11" width="12" height="12" fill="var(--blue)" rx="2.8"/><rect x="217.03" y="305.00" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="233.62" cy="355.46" r="4" fill="var(--gray)" /><circle cx="236.43" cy="356.94" r="4" fill="var(--gray)" /><circle cx="270.15" cy="344.78" r="4" fill="var(--gray)" /><rect x="353.00" y="295.15" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="375.95" cy="333.61" r="4" fill="var(--gray)" /><circle cx="384.51" cy="348.87" r="4" fill="var(--gray)" /><circle cx="385.25" cy="345.75" r="4" fill="var(--gray)" /><circle cx="408.71" cy="366.38" r="4" fill="var(--gray)" /><circle cx="432.88" cy="344.08" r="4" fill="var(--gray)" /><circle cx="429.02" cy="336.13" r="4" fill="var(--gray)" /><circle cx="419.45" cy="325.83" r="4" fill="var(--gray)" /><circle cx="416.99" cy="328.57" r="4" fill="var(--gray)" /><circle cx="417.13" cy="325.69" r="4" fill="var(--gray)" /><circle cx="399.20" cy="322.77" r="4" fill="var(--gray)" /><circle cx="413.82" cy="276.25" r="4" fill="var(--gray)" /><circle cx="478.30" cy="100.96" r="4" fill="var(--gray)" /><circle cx="520.75" cy="92.58" r="4" fill="var(--gray)" /><circle cx="508.66" cy="79.41" r="4" fill="var(--gray)" /><circle cx="502.02" cy="67.99" r="4" fill="var(--gray)" /><rect x="515.01" y="24.06" width="12" height="12" fill="var(--blue)" rx="2.8"/><circle cx="544.12" cy="69.85" r="4" fill="var(--gray)" /><circle cx="555.51" cy="70.04" r="4" fill="var(--gray)" /><circle cx="556.60" cy="72.41" r="4" fill="var(--gray)" /><circle cx="557.21" cy="79.94" r="4" fill="var(--gray)" /><circle cx="583.20" cy="112.80" r="4" fill="var(--gray)" /><circle cx="570.97" cy="106.67" r="4" fill="var(--gray)" /><circle cx="573.13" cy="104.16" r="4" fill="var(--gray)" /><circle cx="540.91" cy="91.78" r="4" fill="var(--gray)" /><circle cx="531.55" cy="92.17" r="4" fill="var(--gray)" /><circle cx="529.78" cy="108.32" r="4" fill="var(--gray)" /><circle cx="536.96" cy="123.93" r="4" fill="var(--gray)" /><circle cx="156.52" cy="230.78" r="4" fill="var(--gray)"/><g class="pin"><path d="M156.52,230.78 L157,138 130,109 55,109" fill="none" stroke="var(--orange)" stroke-width="1.6"/>
+<circle cx="156.52" cy="230.78" r="16" fill="#DEA47E" opacity=".28"/><circle cx="156.52" cy="230.78" r="7" fill="var(--orange)" stroke="var(--paper)" stroke-width="2"/>
+<text x="55" y="94" fill="var(--orange)" font-size="24" font-weight="650">初选第 17 名</text></g></svg><figcaption><span>初选前 10 名</span><span class="pin">漏选城市</span></figcaption></figure>
+
+<div class="miss"><p>可每座城都得去。把这一站加回行程，又要多走多远？</p>
+<p>算上这段路，这张地图上最值得挪的那一站，初选时只排在<span class="apricot">第 17 名</span>。</p></div>
+</section>
 <section id="method" class="chapter wash"><div class="wrap">
  <div class="intro">
- <h2>漏选一次，下一轮能记住吗？</h2><p>DACT 负责生成路线，网络参数始终不变。选点规则决定先看哪十座城。递归自我改进（RSI）让系统记住每次修改的结果，用它来决定下一轮先试哪种改法。</p></div>
+ <h2>漏选一次，下一轮能记住吗？</h2><p>实验用双视角协同 Transformer（DACT）规划路线。模型参数保持不变。每次漏选后，系统尝试调整城市排名，再根据调整的效果决定下次先试哪种改法。这就是实验中的递归自我改进（RSI）。</p></div>
 <div class="steps">
 <div><h3>找出漏选</h3><p>在诊断路线上试遍 100 座城。若最值得挪的城市没进前十，就把它和第十名比较，找出可能影响排名的特征。</p></div>
 <div><h3>换条路线复核</h3><p>在第二条路线上筛选方案，再到第三条路线上复核。只有入选规则的平均增益超过阈值，系统才修改权重。</p></div>
@@ -95,7 +113,7 @@
 </div></section>
 <section id="primary" class="chapter"><div class="wrap">
  <div class="intro">
- <h2>换一批地图，差距还有多大？</h2><p>两组在测试时都能用历史经验，只有一组在训练时也用。先在 DACT 的 10,000 张公开地图上比较，再用另外生成的 10,000 张地图独立测试。两次都从四条路线中取最短的一条。</p></div>
+ <h2>换一批地图，差距还有多大？</h2><p>两组在测试时都能用历史经验，只有一组在训练时也用。先在 DACT 的 10,000 张公开地图上比较，再生成 10,000 张城市均匀分布的地图做独立测试。两次都从四条路线中取最短的一条。</p></div>
 <div class="duo charts">
 <figure><h3>公开测试集</h3><div class="art"><img loading="lazy" decoding="async" width="1968" height="1193" alt="100、500、1,000 步的差值分别为 0.000363、−0.000157、0.000269 个百分点。" data-src-name="06a-public" src="figures/06a-public.png"></div><figcaption>1,000 步时，按单条路线评价，两组相差 <b>0.000377</b> 个百分点。四路取优后，差距缩小到 <b>0.000269</b> 个百分点。</figcaption></figure>
 <figure><h3>独立测试集</h3><div class="art"><img loading="lazy" decoding="async" width="1968" height="1193" alt="100、500、1,000 步的差值分别为 0.000415、−0.000212、0.000250 个百分点。" data-src-name="06b-independent" src="figures/06b-independent.png"></div><figcaption>1,000 步时，仅在测试时使用经验，平均缩短率为 <b>0.093757%</b>。训练时也用，平均缩短率为 <b>0.094007%</b>。</figcaption></figure>
@@ -118,7 +136,7 @@
  <div class="intro">
  <h2>多练几轮，优势会扩大吗？</h2><p>1,000 步时，从第 32 轮练到第 64 轮，两组平均缩短率的差距从 0.000922 缩小到 0.000655 个百分点。训练时使用经验的优势没有持续扩大。</p></div>
 <div class="trio charts"><figure><h3>DACT 100 步</h3><div class="art"><img loading="lazy" decoding="async" width="1285" height="1289" alt="100 步下，训练和测试都用经验与仅测试时用经验的平均缩短率差随轮次的变化。" data-src-name="09a-100" src="figures/09a-100.png"></div></figure><figure><h3>DACT 500 步</h3><div class="art"><img loading="lazy" decoding="async" width="1285" height="1289" alt="500 步下，训练和测试都用经验与仅测试时用经验的平均缩短率差随轮次的变化。" data-src-name="09b-500" src="figures/09b-500.png"></div></figure><figure><h3>DACT 1,000 步</h3><div class="art"><img loading="lazy" decoding="async" width="1285" height="1289" alt="1,000 步下，训练和测试都用经验与仅测试时用经验的平均缩短率差随轮次的变化。" data-src-name="09c-1000" src="figures/09c-1000.png"></div></figure></div><p class="fine">正值表示训练时也用历史经验的组表现更好。阴影表示 95% 置信区间。</p>
-<div class="below"><h3>步数和轮数有什么区别？</h3><p>DACT 在每张地图上搜索 100、500 或 1,000 步。每轮训练，改进器用 4 张地图调整选点规则。正式实验共训练 32 轮，每 4 轮验证一次。</p></div>
+<div class="below"><h3>步数和轮数有什么区别？</h3><p>DACT 在每张地图上搜索 100、500 或 1,000 步。训练和验证共用 1,024 张地图，有的城市分布均匀，有的聚成几簇。每轮训练用 4 张地图调整选点规则。正式实验共训练 32 轮，每 4 轮验证一次。</p></div>
 </div></section>
 <section id="validation" class="chapter"><div class="wrap">
  <div class="intro">
@@ -129,9 +147,23 @@
 </div>
 </div></section>
 <section class="end wrap">
-<h2>下一张地图，该先看哪十座城？</h2>
-<p>上次没选中的城市，能提示系统该改哪项权重。上次没通过的修改，也能左右这一次的选择。实验中，历史经验的大部分收益来自测试时的选点。训练时也用上这些记录，在 1,000 步下还能多省一点路。</p>
-<p class="scope">独立测试只覆盖均匀分布的百城地图。</p>
-<a href="https://github.com/NUNAaaaaaa/DACT-RSI">在 GitHub 查看实验代码 ↗</a></section>
-</main><footer><div class="wrap"><b>DACT-RSI</b><p>训练与验证共用 1,024 张自建地图，包含均匀分布和聚簇分布。公开测试集来自 DACT，独立测试集在单位正方形内均匀采样，各有 10,000 张地图。十城和百城开场路线用于演示。</p></div></footer>
-<script src="dots.js"></script><script src="research.js"></script></body></html>
+<h2>还记得排在第 17 名的那一站吗？</h2>
+<p>再往后走几站，旅行商就会经过那座城附近。像灯湾一样，顺路去，反而省得最多。</p>
+<p>到了下一张地图，100 座城要从头排起。上一次改了哪项权重，路是变短了还是变长了？这些经验能帮系统重新选出值得一试的 10 座城。</p>
+</section>
+</main><footer><div class="wrap"><b>DACT-RSI</b><a href="https://github.com/NUNAaaaaaa/DACT-RSI">查看实验代码 ↗</a></div></footer>
+<script src="dots.js"></script><script src="research.js"></script><script>
+(()=>{
+ const section=document.getElementById('hundred');
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const map=section.querySelector('.map');
+ if(map.getBoundingClientRect().top<innerHeight*.6)return;
+ const enter=new IntersectionObserver(([e])=>{
+  if(!e.isIntersecting)return;
+  section.classList.replace('waiting','ready');
+  enter.disconnect();
+ },{threshold:.33});
+ section.classList.add('waiting');
+ enter.observe(map);
+})();
+</script></body></html>
