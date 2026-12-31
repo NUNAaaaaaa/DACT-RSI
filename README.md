@@ -1,6 +1,6 @@
 # DACT-RSI
 
-走遍 100 座城市，只能挑 10 座尝试调整访问顺序。DACT 先规划路线，RSI 再根据过去的尝试改进选点规则。这样能少走多少路？
+DACT 先规划一条走遍 100 座城市的路线。如果只能挑 10 座城市尝试调整顺序，RSI 能从过去的尝试中学会挑出更合适的城市吗？
 
 **[实验展示网站 ↗](https://nunaaaaaaa.github.io/DACT-RSI/)**
 
@@ -11,7 +11,9 @@
 - **Windows** 双击 `start.bat`
 - **Linux** 在项目目录运行 `bash start.sh`
 
-默认使用 CPU，基于已有路线记录训练选点规则，并用已保存的测试结果计算统计量。运行后打开 `output/`，查看结果摘要 `results.txt` 和图表 `figures.pdf`。
+默认用 CPU 训练选点规则，并根据已有测试结果生成统计摘要和图表。
+
+运行结束后，在 `output/` 中查看结果摘要 `results.txt` 和图表 `figures.pdf`。
 
 <details>
 <summary>用 GPU 重新搜索路线（可选）</summary>
